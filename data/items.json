@@ -1,0 +1,74 @@
+[
+  {
+    "subject": "Programming",
+    "topic": "Loops",
+    "question": "How many times does a loop run if i starts at 0, increases by 1 and continues while i < 5?",
+    "answer": "Five times. The values are 0, 1, 2, 3 and 4."
+  },
+  {
+    "subject": "AICT",
+    "topic": "Binary",
+    "question": "What is 1011 in decimal?",
+    "answer": "11. Add the place values 8, 2 and 1."
+  },
+  {
+    "subject": "Applied physics",
+    "topic": "Potential",
+    "question": "A charge of 2 C moves through a potential increase of 5 V. What is its change in potential energy?",
+    "answer": "It gains 10 J because ΔU = qΔV."
+  },
+  {
+    "subject": "Programming",
+    "topic": "Arrays",
+    "question": "Which index gives the last element in a C++ array of 20 integers?",
+    "answer": "19. The first element is at index 0."
+  },
+  {
+    "subject": "AICT",
+    "topic": "Networks",
+    "question": "Why can two people speak at once during a video call?",
+    "answer": "Full-duplex communication allows both sides to send and receive simultaneously."
+  },
+  {
+    "subject": "Applied physics",
+    "topic": "Electric field",
+    "question": "A positive charge moves along an electric field. What happens to electric potential?",
+    "answer": "Potential decreases in the direction of the field."
+  },
+  {
+    "subject": "AICT",
+    "topic": "Web design",
+    "question": "Which CSS layout system lets you control both rows and columns?",
+    "answer": "CSS Grid. You can define tracks in both directions."
+  },
+  {
+    "subject": "Programming",
+    "topic": "Pointers",
+    "question": "If p points to x, what does *p = 12 do?",
+    "answer": "It changes the value of x to 12 through the pointer."
+  },
+  {
+    "subject": "Applied physics",
+    "topic": "Charge",
+    "question": "What happens when two negative point charges are brought closer?",
+    "answer": "They repel more strongly as the separation decreases."
+  },
+  {
+    "subject": "Programming",
+    "topic": "Functions",
+    "question": "Why pass a variable by reference in C++?",
+    "answer": "The function can modify the original variable."
+  },
+  {
+    "subject": "AICT",
+    "topic": "Storage",
+    "question": "Where does a browser keep a preference that should survive a restart?",
+    "answer": "A site can store the preference in localStorage."
+  },
+  {
+    "subject": "Applied physics",
+    "topic": "Units",
+    "question": "Convert 3 cm to metres.",
+    "answer": "0.03 m. Divide centimetres by 100."
+  }
+]

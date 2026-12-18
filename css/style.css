@@ -123,3 +123,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
   .hero { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Practice library controls */
+.filters { display: grid; gap: 1rem; align-items: end; }
+.filters label { display: block; margin-bottom: .35rem; }
+#status { color: var(--muted); }

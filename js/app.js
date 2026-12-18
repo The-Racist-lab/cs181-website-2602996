@@ -24,19 +24,31 @@ async function loadQuestions() {
     if (!response.ok) throw new Error('Question file unavailable');
     const questions = await response.json();
     const search = document.querySelector('#search');
+    const subjectFilter = document.querySelector('#filter-subject');
+    const subjects = new Set(questions.map((item) => item.subject));
+    for (const subject of subjects) {
+      const option = document.createElement('option');
+      option.value = subject;
+      option.textContent = subject;
+      subjectFilter.append(option);
+    }
     search.disabled = false;
+    subjectFilter.disabled = false;
 
     function showResults() {
       const query = search.value.trim().toLowerCase();
       const matches = questions.filter((item) => {
         const text = `${item.question} ${item.topic} ${item.subject}`;
-        return text.toLowerCase().includes(query);
+        const selected = subjectFilter.value;
+        const inSubject = selected === '' || item.subject === selected;
+        return inSubject && text.toLowerCase().includes(query);
       });
       cards.replaceChildren(...matches.map(createCard));
       status.textContent = `${matches.length} of ${questions.length} questions`;
     }
 
     search.addEventListener('input', showResults);
+    subjectFilter.addEventListener('change', showResults);
     showResults();
   } catch {
     status.textContent = 'Questions could not load. Open Rewise through Live Server or GitHub Pages and refresh.';

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggest a topic | Rewise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="logo" href="index.html">Rewise<span>.</span></a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Study methods</a>
+        <a href="gallery.html">Practice library</a>
+        <a href="contact.html" aria-current="page">Suggest a topic</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="reading">
+      <p class="label">Contact</p>
+      <h1>Suggest a topic</h1>
+      <p>Which question would you like to practise next? Preview your suggestion below. It stays in this tab.</p>
+      <form id="suggestion" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" required maxlength="80">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required maxlength="160">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject" required>
+          <option value="">Choose a subject</option>
+          <option>Programming</option>
+          <option>Applied physics</option>
+          <option>AICT</option>
+          <option>Other</option>
+        </select>
+        <label for="message">Question or topic</label>
+        <textarea id="message" name="message" rows="4" required maxlength="600"></textarea>
+        <p role="alert" id="error"></p>
+        <button class="button" type="submit">Preview suggestion</button>
+        <p id="preview" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap">Rewise · First-semester revision <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

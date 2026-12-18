@@ -130,5 +130,5 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
 #status { color: var(--muted); }
 
 @media (min-width: 600px) {
-  .filters { grid-template-columns: 2fr 1fr; }
+  .filters { grid-template-columns: minmax(0, 2fr) minmax(11rem, 1fr) auto; }
 }

@@ -34,6 +34,8 @@ async function loadQuestions() {
     }
     search.disabled = false;
     subjectFilter.disabled = false;
+    const reset = document.querySelector('#reset');
+    reset.disabled = false;
 
     function showResults() {
       const query = search.value.trim().toLowerCase();
@@ -44,9 +46,19 @@ async function loadQuestions() {
         return inSubject && text.toLowerCase().includes(query);
       });
       cards.replaceChildren(...matches.map(createCard));
-      status.textContent = `${matches.length} of ${questions.length} questions`;
+      if (matches.length === 0) {
+        status.textContent = 'No matching questions. Try another term or clear the filters.';
+      } else {
+        status.textContent = `${matches.length} of ${questions.length} questions`;
+      }
     }
 
+    reset.addEventListener('click', () => {
+      search.value = '';
+      subjectFilter.value = '';
+      showResults();
+      search.focus();
+    });
     search.addEventListener('input', showResults);
     subjectFilter.addEventListener('change', showResults);
     showResults();

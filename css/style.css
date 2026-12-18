@@ -158,3 +158,21 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
   }
   .links a { padding: .65rem 0; }
 }
+
+/* Remembered colour theme */
+body.dark {
+  color-scheme: dark;
+  --paper: #101821;
+  --ink: #f5f7fc;
+  --muted: #becad9;
+  --line: #405164;
+  --accent: #9cbdff;
+  --deep: #c7dbff;
+  --card: #192635;
+  --error: #ffad9e;
+}
+body.dark .button, body.dark a.button:any-link { color: var(--paper); }
+@media (max-width: 899px) {
+  #theme { margin-left: auto; order: 1; }
+  #menu { order: 2; }
+}

@@ -115,3 +115,26 @@ document.addEventListener('keydown', (event) => {
     menu.focus();
   }
 });
+
+const theme = document.querySelector('#theme');
+
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  theme.setAttribute('aria-pressed', String(dark));
+}
+
+try {
+  applyTheme(localStorage.getItem('rewise-theme') === 'dark');
+} catch {
+  applyTheme(false);
+}
+
+theme.addEventListener('click', () => {
+  const dark = !document.body.classList.contains('dark');
+  applyTheme(dark);
+  try {
+    localStorage.setItem('rewise-theme', dark ? 'dark' : 'light');
+  } catch {
+    // The toggle still works on this page if storage is blocked.
+  }
+});

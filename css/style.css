@@ -132,3 +132,29 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
 @media (min-width: 600px) {
   .filters { grid-template-columns: minmax(0, 2fr) minmax(11rem, 1fr) auto; }
 }
+
+/* Mobile menu */
+.nav-control {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  padding: .45rem .8rem;
+  cursor: pointer;
+}
+#menu { display: none; }
+@media (max-width: 899px) {
+  .menu-ready #menu { display: block; }
+  .menu-ready .links { display: none; }
+  .menu-ready .links.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    order: 4;
+    gap: 0;
+  }
+  .links a { padding: .65rem 0; }
+}

@@ -97,3 +97,21 @@ if (form) {
     preview.textContent = `${data.get('name')} · ${data.get('subject')} — ${data.get('message')}`;
   });
 }
+
+const menu = document.querySelector('#menu');
+const links = document.querySelector('#nav-links');
+menu.closest('nav').classList.add('menu-ready');
+
+function toggleMenu() {
+  const open = links.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? 'Close' : 'Menu';
+}
+
+menu.addEventListener('click', toggleMenu);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && links.classList.contains('open')) {
+    toggleMenu();
+    menu.focus();
+  }
+});

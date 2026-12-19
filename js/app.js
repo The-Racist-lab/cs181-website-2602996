@@ -1,5 +1,12 @@
 const cards = document.querySelector('#cards');
 
+let saved = new Set();
+try {
+  saved = new Set(JSON.parse(localStorage.getItem('rewise-saved') || '[]'));
+} catch {
+  // Keep bookmarks in memory if storage is unavailable.
+}
+
 function createCard(item) {
   const card = document.createElement('article');
   const subject = document.createElement('p');
@@ -13,7 +20,27 @@ function createCard(item) {
   const answer = document.createElement('p');
   answer.textContent = item.answer;
   details.append(summary, answer);
-  card.append(subject, question, details);
+  const bookmark = document.createElement('button');
+  bookmark.type = 'button';
+  bookmark.className = 'nav-control bookmark';
+  function updateBookmark() {
+    const active = saved.has(item.question);
+    bookmark.textContent = active ? 'Saved ✓' : 'Save';
+    bookmark.setAttribute('aria-pressed', String(active));
+    bookmark.setAttribute('aria-label', `Save question on ${item.topic}`);
+  }
+  updateBookmark();
+  bookmark.addEventListener('click', () => {
+    if (saved.has(item.question)) saved.delete(item.question);
+    else saved.add(item.question);
+    updateBookmark();
+    try {
+      localStorage.setItem('rewise-saved', JSON.stringify([...saved]));
+    } catch {
+      document.querySelector('#save-note').textContent = 'Bookmarks are only available until you leave this page.';
+    }
+  });
+  card.append(subject, question, details, bookmark);
   return card;
 }
 

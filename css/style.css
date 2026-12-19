@@ -176,3 +176,8 @@ body.dark .button, body.dark a.button:any-link { color: var(--paper); }
   #theme { margin-left: auto; order: 1; }
   #menu { order: 2; }
 }
+
+/* Question bookmarks */
+.bookmark { align-self: flex-start; margin-top: 1rem; }
+.bookmark[aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
+#save-note:empty { display: none; }

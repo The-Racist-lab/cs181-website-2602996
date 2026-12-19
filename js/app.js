@@ -7,7 +7,7 @@ try {
   // Keep bookmarks in memory if storage is unavailable.
 }
 
-function createCard(item) {
+function createCard(item, onChange) {
   const card = document.createElement('article');
   const subject = document.createElement('p');
   subject.className = 'label';
@@ -34,6 +34,7 @@ function createCard(item) {
     if (saved.has(item.question)) saved.delete(item.question);
     else saved.add(item.question);
     updateBookmark();
+    onChange();
     try {
       localStorage.setItem('rewise-saved', JSON.stringify([...saved]));
     } catch {
@@ -63,6 +64,16 @@ async function loadQuestions() {
     subjectFilter.disabled = false;
     const reset = document.querySelector('#reset');
     reset.disabled = false;
+    const savedOnly = document.querySelector('#saved-only');
+    savedOnly.disabled = false;
+    savedOnly.addEventListener('change', showResults);
+
+    function refreshSaved() {
+      if (savedOnly.checked) {
+        showResults();
+        savedOnly.focus();
+      }
+    }
 
     function showResults() {
       const query = search.value.trim().toLowerCase();
@@ -70,10 +81,12 @@ async function loadQuestions() {
         const text = `${item.question} ${item.topic} ${item.subject}`;
         const selected = subjectFilter.value;
         const inSubject = selected === '' || item.subject === selected;
-        return inSubject && text.toLowerCase().includes(query);
+        return (!savedOnly.checked || saved.has(item.question)) && inSubject && text.toLowerCase().includes(query);
       });
-      cards.replaceChildren(...matches.map(createCard));
-      if (matches.length === 0) {
+      cards.replaceChildren(...matches.map((item) => createCard(item, refreshSaved)));
+      if (savedOnly.checked && saved.size === 0) {
+        status.textContent = 'No saved questions yet. Turn off Saved only and choose Save on a question.';
+      } else if (matches.length === 0) {
         status.textContent = 'No matching questions. Try another term or clear the filters.';
       } else {
         status.textContent = `${matches.length} of ${questions.length} questions`;
@@ -81,6 +94,7 @@ async function loadQuestions() {
     }
 
     reset.addEventListener('click', () => {
+      savedOnly.checked = false;
       search.value = '';
       subjectFilter.value = '';
       showResults();

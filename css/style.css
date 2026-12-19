@@ -181,3 +181,8 @@ body.dark .button, body.dark a.button:any-link { color: var(--paper); }
 .bookmark { align-self: flex-start; margin-top: 1rem; }
 .bookmark[aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
 #save-note:empty { display: none; }
+
+/* Practice tools */
+.practice-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.practice-tools label { margin: 0; cursor: pointer; }
+#saved-only { width: 1rem; height: 1rem; accent-color: var(--accent); }

@@ -195,3 +195,8 @@ body.dark .button, body.dark a.button:any-link { color: var(--paper); }
 /* Optional greeting */
 .personal { margin-block: 2rem; overflow-wrap: anywhere; }
 #nickname-form { max-width: 24rem; }
+
+/* Keyboard navigation */
+.skip { position: fixed; top: .6rem; left: .6rem; z-index: 2; padding: .75rem; background: var(--card); transform: translateY(-160%); }
+.skip:focus { transform: translateY(0); }
+#content { scroll-margin-top: 7rem; }

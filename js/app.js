@@ -51,6 +51,7 @@ async function loadQuestions() {
     const response = await fetch('data/items.json');
     if (!response.ok) throw new Error('Question file unavailable');
     const questions = await response.json();
+    let order = [...questions];
     const search = document.querySelector('#search');
     const subjectFilter = document.querySelector('#filter-subject');
     const subjects = new Set(questions.map((item) => item.subject));
@@ -77,12 +78,13 @@ async function loadQuestions() {
 
     function showResults() {
       const query = search.value.trim().toLowerCase();
-      const matches = questions.filter((item) => {
+      const matches = order.filter((item) => {
         const text = `${item.question} ${item.topic} ${item.subject}`;
         const selected = subjectFilter.value;
         const inSubject = selected === '' || item.subject === selected;
         return (!savedOnly.checked || saved.has(item.question)) && inSubject && text.toLowerCase().includes(query);
       });
+      shuffle.disabled = matches.length < 2;
       cards.replaceChildren(...matches.map((item) => createCard(item, refreshSaved)));
       if (savedOnly.checked && saved.size === 0) {
         status.textContent = 'No saved questions yet. Turn off Saved only and choose Save on a question.';
@@ -93,7 +95,17 @@ async function loadQuestions() {
       }
     }
 
+    const shuffle = document.querySelector('#shuffle');
+    shuffle.disabled = false;
+    shuffle.addEventListener('click', () => {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      showResults();
+    });
     reset.addEventListener('click', () => {
+      order = [...questions];
       savedOnly.checked = false;
       search.value = '';
       subjectFilter.value = '';

@@ -191,3 +191,56 @@ theme.addEventListener('click', () => {
     // The toggle still works on this page if storage is blocked.
   }
 });
+
+// Five-minute practice session
+const clock = document.querySelector('#clock');
+if (clock) {
+  const start = document.querySelector('#start');
+  const finish = document.querySelector('#finish');
+  const duration = 300;
+  let seconds = duration;
+  let interval = null;
+  let endTime = 0;
+
+  function displayTime() {
+    const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const rest = String(seconds % 60).padStart(2, '0');
+    clock.textContent = `${minutes}:${rest}`;
+  }
+
+  function pause() {
+    clearInterval(interval);
+    interval = null;
+    start.textContent = seconds > 0 && seconds < duration ? 'Resume' : 'Start';
+  }
+
+  function tick() {
+    seconds = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    displayTime();
+    if (seconds === 0) {
+      pause();
+      finish.textContent = 'Time is up. Review your saved questions.';
+    }
+  }
+
+  start.addEventListener('click', () => {
+    if (interval === null) {
+      if (seconds === 0) seconds = duration;
+      finish.textContent = '';
+      endTime = Date.now() + seconds * 1000;
+      displayTime();
+      start.textContent = 'Pause';
+      interval = setInterval(tick, 250);
+    } else {
+      tick();
+      pause();
+    }
+  });
+
+  document.querySelector('#restart').addEventListener('click', () => {
+    seconds = duration;
+    pause();
+    displayTime();
+    finish.textContent = '';
+  });
+}

@@ -31,6 +31,19 @@
       </div>
       <img src="images/pen.jpg" alt="A fountain pen writing on a lined notebook" width="1400" height="1051">
     </section>
+    <details class="personal">
+      <summary id="greeting">Personalise your study space</summary>
+      <p>Use a nickname for a welcome message. This browser stores it in a cookie for 30 days.</p>
+      <form id="nickname-form">
+        <label for="nickname">Nickname</label>
+        <input id="nickname" maxlength="24" required pattern=".*\S.*">
+        <div class="practice-tools">
+          <button type="submit" class="nav-control">Remember me</button>
+          <button type="button" class="nav-control" id="forget">Forget me</button>
+        </div>
+        <p id="cookie-status" role="status"></p>
+      </form>
+    </details>
     <section id="quick">
       <h2>Try a quick question</h2>
       <div class="grid">

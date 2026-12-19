@@ -191,3 +191,7 @@ body.dark .button, body.dark a.button:any-link { color: var(--paper); }
 .timer { background: var(--card); padding: 1rem; border: 1px solid var(--line); border-radius: .9rem; margin-bottom: 1rem; }
 #clock { font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--accent); }
 #finish:empty { display: none; }
+
+/* Optional greeting */
+.personal { margin-block: 2rem; overflow-wrap: anywhere; }
+#nickname-form { max-width: 24rem; }

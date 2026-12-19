@@ -244,3 +244,45 @@ if (clock) {
     finish.textContent = '';
   });
 }
+
+// Optional nickname on the home page
+const nicknameForm = document.querySelector('#nickname-form');
+if (nicknameForm) {
+  const greeting = document.querySelector('#greeting');
+  const input = document.querySelector('#nickname');
+  const notice = document.querySelector('#cookie-status');
+  const key = 'rewiseNickname=';
+
+  function readNickname() {
+    try {
+      const entry = document.cookie.split('; ').find((part) => part.startsWith(key));
+      return entry ? decodeURIComponent(entry.slice(key.length)) : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function showGreeting() {
+    const name = readNickname();
+    greeting.textContent = name ? `Welcome back, ${name}!` : 'Personalise your study space';
+  }
+
+  function remember(name, lifetime) {
+    try {
+      document.cookie = `${key}${encodeURIComponent(name)}; Max-Age=${lifetime}; SameSite=Lax`;
+      if (readNickname() !== name) throw new Error('Cookies unavailable');
+      notice.textContent = name ? 'Nickname saved.' : 'Nickname removed.';
+      input.value = '';
+      showGreeting();
+    } catch {
+      notice.textContent = 'This browser could not change the cookie.';
+    }
+  }
+
+  showGreeting();
+  nicknameForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    remember(input.value.trim(), 30 * 24 * 60 * 60);
+  });
+  document.querySelector('#forget').addEventListener('click', () => remember('', 0));
+}

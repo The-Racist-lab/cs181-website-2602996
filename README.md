@@ -40,3 +40,17 @@ Open the project folder in VS Code and open index.html with Live Server. The pra
 - [Fountain pen photograph on Unsplash](https://images.unsplash.com/photo-1455390582262-044cdead277a) · [Unsplash licence](https://unsplash.com/license)
 - [DM Sans from Google Fonts](https://fonts.google.com/specimen/DM+Sans)
 - OpenAI ChatGPT assisted with drafting HTML, CSS, JavaScript, practice questions, patches, tests and documentation. The screenshots come from browser runs of the project and the local Nu HTML Checker.
+
+## Browser testing
+
+Automated local tests ran in Chromium 131 and Firefox 153 at 360, 390, 600, 768, 900 and 1366 px. All four pages fit without horizontal scrolling. The tests used cached copies of the Google Fonts resources and recorded no JavaScript exceptions or console errors.
+
+Checks covered the mobile menu and Escape key, answer library loading, saved questions after reload, subject filters, search, shuffle, dark mode, timer pause and reset, nickname removal and form validation.
+
+### Desktop home page
+
+![Rewise home page at 1366 pixels with three quick questions](images/desktop.png)
+
+### Mobile practice library
+
+<img src="images/mobile.png" width="320" alt="Practice library in dark mode at 390 pixels with a timer and stacked search controls">

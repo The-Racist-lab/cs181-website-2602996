@@ -54,3 +54,16 @@ Checks covered the mobile menu and Escape key, answer library loading, saved que
 ### Mobile practice library
 
 <img src="images/mobile.png" width="320" alt="Practice library in dark mode at 390 pixels with a timer and stacked search controls">
+
+## HTML validation
+
+The local Nu HTML Checker (vnu 26.12.17) reported zero errors and zero warnings for all four files. Each screenshot shows the result for the uploaded HTML file. The links in the last column run a new check against GitHub Pages.
+
+| Page | Local result | Online check |
+| --- | --- | --- |
+| index.html | [View screenshot](images/check-index.png) | [Check live HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fthe-racist-lab.github.io%2Fcs181-website-2602996%2Findex.html) |
+| about.html | [View screenshot](images/check-about.png) | [Check live HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fthe-racist-lab.github.io%2Fcs181-website-2602996%2Fabout.html) |
+| gallery.html | [View screenshot](images/check-gallery.png) | [Check live HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fthe-racist-lab.github.io%2Fcs181-website-2602996%2Fgallery.html) |
+| contact.html | [View screenshot](images/check-contact.png) | [Check live HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fthe-racist-lab.github.io%2Fcs181-website-2602996%2Fcontact.html) |
+
+![Nu HTML Checker result for index.html showing no errors or warnings](images/check-index.png)

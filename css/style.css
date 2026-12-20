@@ -200,3 +200,20 @@ body.dark .button, body.dark a.button:any-link { color: var(--paper); }
 .skip { position: fixed; top: .6rem; left: .6rem; z-index: 2; padding: .75rem; background: var(--card); transform: translateY(-160%); }
 .skip:focus { transform: translateY(0); }
 #content { scroll-margin-top: 7rem; }
+
+/* Touch targets and control feedback */
+.nav-control, .practice-tools label, summary {
+  min-height: 44px;
+}
+.practice-tools label { display: inline-flex; align-items: center; gap: .4rem; }
+summary { padding-block: .55rem; }
+.nav-control:enabled:hover { border-color: var(--accent); color: var(--accent); }
+.nav-control:disabled { opacity: .65; cursor: not-allowed; }
+#theme[aria-pressed="true"] { border-color: var(--accent); }
+@media (max-width: 599px) {
+  .timer { gap: .6rem; }
+  .timer strong { flex: 1 1 55%; }
+  .timer button { flex: 1 1 40%; }
+  #finish { flex-basis: 100%; }
+  .filters .button { width: 100%; }
+}
